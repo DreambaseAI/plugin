@@ -30,10 +30,10 @@ Verify callback acceptance and inspect get_observability_alerts for a live match
 
 ### Other clients or unsupported event sessions
 
-Offer supported email, Slack or HTTPS webhook channels. Use only a user-supplied/approved destination and the actual tool schema. If a required secret is involved, use the platform or a secure host mechanism; never expose it in the conversation. A delivery channel sends to that destination; it does not prove the current agent will wake up in the background. Explain that boundary and verify the saved configuration.
+Offer supported email, Slack or HTTPS webhook channels. Use only a user-supplied/approved destination and the actual tool schema. If a required secret is involved, use the platform or a secure host mechanism; never expose it in the conversation. A new channel hears nothing until it is attached to the triggers the user wants: list_triggers for the project, then update_trigger with the channel in its notify step (see the dreambase-mcp operations reference). A delivery channel sends to that destination; it does not prove the current agent will wake up in the background. Explain that boundary and verify the saved configuration.
 
 ## Finish
 
-Summarize the selected workspace, observed Supabase connection readiness, configured rules and verified destination/subscription state. Name any pending first check, missing permission, unsupported capability or unverified delivery. Offer a first bounded analytics or observability question using the main dreambase-mcp skill.
+Summarize the selected workspace, observed Supabase connection readiness, the projects and triggers turned on, the channels attached to them, and verified destination/subscription state. Name any pending first check, missing permission, unsupported capability or unverified delivery. Offer a first bounded analytics or observability question using the main dreambase-mcp skill.
 
 After reading alert settings, explain delivery readiness explicitly. Count live native MCP subscriptions as destinations too. If delivery says no_destinations, enabled alerts currently reach no one; configure only the destination the user requested and verify delivery separately.

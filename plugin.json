@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dreambase",
   "version": "3.1.0",
-  "description": "Monitor Supabase health, performance and cost with Dreambase Observability: recommendations, alerts, events and workloads your agent can act on, plus saved datasets and metrics.",
+  "description": "Monitor Supabase health, performance and estimated cost with Dreambase Observability: recommendations, alerts, events and workloads your agent can act on, plus saved datasets and metrics.",
   "author": {
     "name": "Dreambase",
     "url": "https://dreambase.com"
@@ -46,7 +46,7 @@
         "supportURL": "https://github.com/DreambaseAI/plugin/issues"
       },
       "publication": {
-        "release_notes": "3.1.0 leads with Supabase observability and syncs the skills with the production MCP: organization and project overviews, workloads, period comparison, the event timeline, routes, alert decisions and experimental triggers. Routes collected activity to get_supabase_events, which replaced the retired activity tool."
+        "release_notes": "3.1.0 leads with Supabase observability and syncs the skills with the production MCP: organization and project overviews, workloads, period comparison, the event timeline, routes, alert decisions, triggers and attaching channels to them. Collected activity moved to get_supabase_routes and get_supabase_workloads; get_supabase_events adds the project's change timeline."
       },
       "review": {
         "test_cases": {
@@ -78,8 +78,8 @@
             {
               "description": "Use a manager account with completed monitoring evidence. On capable ChatGPT Work, validate a native event subscription; elsewhere use an approved test email destination.",
               "prompt": "Review our latest Supabase findings, then help me receive critical alerts for this review project.",
-              "tools_triggered": "list_connections, get_engineering_alerts, get_supabase_monitoring, get_observability_alerts; authorized update_observability_alerts and host events/subscribe or add_observability_alert_channel",
-              "expected_behavior": "Report measured evidence and check time. Confirm requested destination and response behavior, configure only authorized rules and project filters, verify a live subscription/channel, and distinguish configuration from delivery. Never toggle minute collection."
+              "tools_triggered": "list_connections, get_engineering_alerts, get_supabase_monitoring, get_observability_alerts; authorized update_observability_alerts, then host events/subscribe, or add_observability_alert_channel with list_triggers and update_trigger to attach it",
+              "expected_behavior": "Report measured evidence and check time. Confirm requested destination and response behavior, turn on only the authorized projects' triggers, attach the requested channel to them (or subscribe with project filters), verify a live subscription/channel, and distinguish configuration from delivery. Never toggle minute collection."
             }
           ],
           "negative": [
