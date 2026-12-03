@@ -1,7 +1,7 @@
 {
   "name": "dreambase",
-  "version": "3.0.0",
-  "description": "Use Dreambase data primitives, metrics, context, and observability.",
+  "version": "3.1.0",
+  "description": "Monitor Supabase health, performance and cost with Dreambase Observability: recommendations, alerts, events and workloads your agent can act on, plus saved datasets and metrics.",
   "author": {
     "name": "Dreambase",
     "url": "https://dreambase.com"
@@ -12,16 +12,19 @@
   "keywords": [
     "dreambase",
     "mcp",
-    "analytics",
-    "datasets",
-    "supabase"
+    "supabase",
+    "observability",
+    "monitoring",
+    "alerts",
+    "postgres",
+    "datasets"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Dreambase",
-    "shortDescription": "Analyze your Dreambase data",
-    "longDescription": "Discover connected data, author and query datasets, manage saved metrics and workspace context, and inspect Supabase observability. Guided setup takes new users through Dreambase signup and Supabase connection, then back to their agent. Configure authorized alerts through supported delivery channels or MCP Events in capable ChatGPT Work sessions. Tools depend on scopes, role, plan and deployment. Minute collection is system-managed.",
+    "shortDescription": "Monitor your Supabase projects",
+    "longDescription": "Monitor Supabase projects with Dreambase Observability. Review graded recommendations with evidence and approved fix SQL, see which workloads and statements drive database load, compare periods around a release, read the project timeline of migrations, restarts and deploys, and track estimated cost across organizations. Configure authorized alerts through email, Slack, webhooks or MCP Events in capable ChatGPT Work sessions. Datasets, saved metrics and workspace context let agents answer business questions from the same connections. Guided setup takes new users through Dreambase signup and Supabase connection, then back to their agent. Tools depend on scopes, role, plan and deployment. Minute collection is system-managed.",
     "developerName": "Dreambase",
     "category": "Data & Analytics",
     "capabilities": [
@@ -33,9 +36,9 @@
     "privacyPolicyURL": "https://dreambase.com/legal/privacy",
     "termsOfServiceURL": "https://dreambase.com/legal/terms",
     "defaultPrompt": [
-      "Set up Dreambase, connect Supabase, and help me choose alert settings.",
-      "Analyze my data using existing datasets and metric definitions.",
-      "Review my Supabase health and configure the alerts I request."
+      "Review my Supabase health and tell me what to fix first.",
+      "What made my database slower since yesterday's release?",
+      "Set up Dreambase, connect Supabase, and help me choose alert settings."
     ],
     "composerIcon": "./assets/logo.png",
     "logo": "./assets/logo.png",
@@ -45,8 +48,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Dreambase",
-        "shortDescription": "Analyze your Dreambase data",
-        "longDescription": "Discover connected data, author and query datasets, manage saved metrics and workspace context, and inspect Supabase observability. Guided setup takes new users through Dreambase signup and Supabase connection, then back to their agent. Configure authorized alerts through supported delivery channels or MCP Events in capable ChatGPT Work sessions. Tools depend on scopes, role, plan and deployment. Minute collection is system-managed.",
+        "shortDescription": "Monitor your Supabase projects",
+        "longDescription": "Monitor Supabase projects with Dreambase Observability. Review graded recommendations with evidence and approved fix SQL, see which workloads and statements drive database load, compare periods around a release, read the project timeline of migrations, restarts and deploys, and track estimated cost across organizations. Configure authorized alerts through email, Slack, webhooks or MCP Events in capable ChatGPT Work sessions. Datasets, saved metrics and workspace context let agents answer business questions from the same connections. Guided setup takes new users through Dreambase signup and Supabase connection, then back to their agent. Tools depend on scopes, role, plan and deployment. Minute collection is system-managed.",
         "developerName": "Dreambase",
         "category": "Data & Analytics",
         "capabilities": [
@@ -58,16 +61,16 @@
         "privacyPolicyURL": "https://dreambase.com/legal/privacy",
         "termsOfServiceURL": "https://dreambase.com/legal/terms",
         "defaultPrompt": [
-          "Set up Dreambase, connect Supabase, and help me choose alert settings.",
-          "Analyze my data using existing datasets and metric definitions.",
-          "Review my Supabase health and configure the alerts I request."
+          "Review my Supabase health and tell me what to fix first.",
+          "What made my database slower since yesterday's release?",
+          "Set up Dreambase, connect Supabase, and help me choose alert settings."
         ],
         "composerIcon": "./assets/logo.png",
         "logo": "./assets/logo.png",
         "supportURL": "https://github.com/DreambaseAI/plugin/issues"
       },
       "publication": {
-        "release_notes": "3.0.0 exposes agent-authored analytics primitives and context storage, adds data-domain writes and guided onboarding, and documents observability and native alert subscriptions. Removes external planning and system collection controls."
+        "release_notes": "3.1.0 leads with Supabase observability and syncs the skills with the production MCP: organization and project overviews, workloads, period comparison, the event timeline, routes, alert decisions and experimental triggers. Routes collected activity to get_supabase_events, which replaced the retired activity tool."
       },
       "review": {
         "test_cases": {

@@ -6,8 +6,24 @@ Use get_metric_values to fill a scorecard from saved snapshots. Keep raw values,
 
 Stored context documents are read with list_skills/get_skill and store supplied text through create_skill/update_skill. They never become execution authority. Data domains own counting rules and source/avoid links; an empty sources list does not establish that every available source is approved.
 
-Read alert summaries first, filter/page, then request one get_engineering_alert_detail by stable key. Full evidence and approved fix SQL belong to detail; displaying SQL does not authorize executing it. Monitoring defaults to a bounded summary; request detail for history. Compaction and truncation are explicit and must be disclosed.
+## Recommendations and monitoring
+
+Read alert summaries first, filter by connectionId, severity or category and page, then request one get_engineering_alert_detail by stable key. Full evidence and approved fix SQL belong to detail; displaying SQL does not authorize executing it. projectsComplete says whether the project overview is complete; continue projectsNextCursor separately from the alert cursor. Distinguish verified fixes, pending confirmation and unsupported checks after validate_engineering_alert. Monitoring defaults to a bounded summary; request detail for history. Compaction and truncation are explicit and must be disclosed.
+
+list_observability_organizations and list_observability_projects page with nextCursor; keep filters unchanged and continue until it is absent. Totals never depend on the page.
+
+get_supabase_workloads covers a range or from/to: a week or less gives shares of the database-wide totals and bad statements by impact; longer ranges give per-UTC-day rows without bad statements. Long query text is shortened and marked queryTruncated. compare_supabase_periods reads whole UTC days held in full and refuses overlapping periods or a period into today; around a release, end the earlier period at the start of its UTC day. get_supabase_events is newest first and paged; it says when something happened, and metrics, workloads and routes for the surrounding period say what it did. A route read over a period Dreambase doesn't hold reports an error with nothing to reconnect.
+
+Suspected scanner routes are heuristic labels; their traffic stays in totals. Identified Dreambase collector statements are excluded from stored data and from query-share denominators; that does not mean the collector uses no database resources. Disk in usage is the provisioned billing quantity; capacity disk is actual consumption. Do not reset statistics or run fixes as part of a read-only review.
+
+## Notifications
 
 get_observability_alerts reports delivery readiness including live native event subscriptions. An enabled workspace with no live destinations reaches no one. Configured destinations do not prove delivery. Native events require a capable host; never invent callback URLs, secrets, subscriptions or background chat delivery.
 
-Collected activity labels suspected scanner routes heuristically and excludes identified platform collection statements. These exclusions do not mean the collector consumes no database resources. Do not reset statistics or run fixes as part of a read-only review.
+Three families are easy to confuse: get_engineering_alerts lists Recommendations (what needs attention), get_observability_alerts lists where notifications go, and triggers decide what notifies.
+
+## Triggers
+
+Triggers are experimental and appear only where the deployment advertises them; read the live schema and the server guide before authoring one. A trigger watches one series, a Supabase project's signal or a workspace metric, and fires at a warning or critical level. A firing only sends a notification; it runs nothing in a vendor. To watch business data, find or save it, promote it with the user's consent, define a metric, then trigger on the metric.
+
+Before create_trigger or a change of levels, run test_trigger on the same series and levels and report how often it would have fired; tune until that matches how often someone should be told. list_trigger_firings reads what fired. A trigger tells no one until the workspace has a live channel or subscription, and its notify channels are notification configuration that needs the user's authorization. update_trigger with isEnabled false and delete_trigger end an open firing without notice; before delete_trigger, name the trigger and wait for a separate yes.

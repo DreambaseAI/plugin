@@ -1,4 +1,4 @@
-# Verification for 3.0.0
+# Verification for 3.1.0
 
 Record results against the exact source revision and package hash. Local manifest/package tests establish file integrity, allowlists and argument wiring. Isolated installer tests stub native clients; they do not prove UI, OAuth or behavior.
 

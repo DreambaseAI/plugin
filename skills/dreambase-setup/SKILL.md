@@ -18,7 +18,7 @@ Guide account setup and source authorization, then verify actual readiness. Neve
 
 ## Offer alert setup
 
-Ask what the user wants monitored, project scope, severity, firing/resolution changes, destination and how the agent should respond. Existing authorization may already answer these; do not ask twice. Read get_observability_alerts before changing anything. Enabling alerts or creating destinations is a user-authorized configuration change, not an installation side effect. Minute metrics are system-managed.
+Ask what the user wants monitored, project scope, severity, firing/resolution changes, destination and how the agent should respond. Existing authorization may already answer these; do not ask twice. Read get_observability_alerts before changing anything. Enabling alerts or creating destinations is a user-authorized configuration change, not an installation side effect. Minute metrics are system-managed. To be told when one signal or metric crosses a level the user names, use triggers where the server advertises them; the dreambase-mcp operations reference covers backtesting before creating one.
 
 ### ChatGPT Work with native events
 
