@@ -1,7 +1,7 @@
 {
   "name": "dreambase",
-  "version": "3.0.0",
-  "description": "Use Dreambase data primitives, metrics, context, and observability.",
+  "version": "3.1.0",
+  "description": "Monitor Supabase health, performance and estimated cost with Dreambase Observability: recommendations, alerts, events and workloads your agent can act on, plus saved datasets and metrics.",
   "author": {
     "name": "Dreambase",
     "url": "https://dreambase.com"
@@ -12,9 +12,12 @@
   "keywords": [
     "dreambase",
     "mcp",
-    "analytics",
-    "datasets",
-    "supabase"
+    "supabase",
+    "observability",
+    "monitoring",
+    "alerts",
+    "postgres",
+    "datasets"
   ],
   "displayName": "Dreambase",
   "icon": "./assets/logo.png",

@@ -18,7 +18,7 @@ Guide account setup and source authorization, then verify actual readiness. Neve
 
 ## Offer alert setup
 
-Ask what the user wants monitored, project scope, severity, firing/resolution changes, destination and how the agent should respond. Existing authorization may already answer these; do not ask twice. Read get_observability_alerts before changing anything. Enabling alerts or creating destinations is a user-authorized configuration change, not an installation side effect. Minute metrics are system-managed.
+Ask what the user wants monitored, project scope, severity, firing/resolution changes, destination and how the agent should respond. Existing authorization may already answer these; do not ask twice. Read get_observability_alerts before changing anything. Enabling alerts or creating destinations is a user-authorized configuration change, not an installation side effect. Minute metrics are system-managed. To be told when one signal or metric crosses a level the user names, use triggers where the server advertises them; the dreambase-mcp operations reference covers backtesting before creating one.
 
 ### ChatGPT Work with native events
 
@@ -30,10 +30,10 @@ Verify callback acceptance and inspect get_observability_alerts for a live match
 
 ### Other clients or unsupported event sessions
 
-Offer supported email, Slack or HTTPS webhook channels. Use only a user-supplied/approved destination and the actual tool schema. If a required secret is involved, use the platform or a secure host mechanism; never expose it in the conversation. A delivery channel sends to that destination; it does not prove the current agent will wake up in the background. Explain that boundary and verify the saved configuration.
+Offer supported email, Slack or HTTPS webhook channels. Use only a user-supplied/approved destination and the actual tool schema. If a required secret is involved, use the platform or a secure host mechanism; never expose it in the conversation. A new channel hears nothing until it is attached to the triggers the user wants: list_triggers for the project, then update_trigger with the channel in its notify step (see the dreambase-mcp operations reference). A delivery channel sends to that destination; it does not prove the current agent will wake up in the background. Explain that boundary and verify the saved configuration.
 
 ## Finish
 
-Summarize the selected workspace, observed Supabase connection readiness, configured rules and verified destination/subscription state. Name any pending first check, missing permission, unsupported capability or unverified delivery. Offer a first bounded analytics or observability question using the main dreambase-mcp skill.
+Summarize the selected workspace, observed Supabase connection readiness, the projects and triggers turned on, the channels attached to them, and verified destination/subscription state. Name any pending first check, missing permission, unsupported capability or unverified delivery. Offer a first bounded analytics or observability question using the main dreambase-mcp skill.
 
 After reading alert settings, explain delivery readiness explicitly. Count live native MCP subscriptions as destinations too. If delivery says no_destinations, enabled alerts currently reach no one; configure only the destination the user requested and verify delivery separately.

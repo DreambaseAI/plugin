@@ -73,7 +73,7 @@ export function validate(base = root) {
   assert.ok(Buffer.byteLength(setup) <= skillLimit, "Setup skill exceeds runtime skill budget");
   for (const path of runtimeFiles.filter((path) => /\.(md|json|yaml)$/.test(path))) {
     const text = readFileSync(join(base, path), "utf8");
-    assert.ok(!/\b(?:plan_datasets|list_dashboards|get_minute_metrics|set_minute_metrics)\b/.test(text), `Retired tool referenced in ${path}`);
+    assert.ok(!/\b(?:plan_datasets|list_dashboards|get_minute_metrics|set_minute_metrics|get_supabase_activity)\b/.test(text), `Retired tool referenced in ${path}`);
   }
   const iface = manifest.extensions["com.openai"].interface;
   for (const [field, max] of [["displayName", 30], ["shortDescription", 30], ["longDescription", 4000], ["developerName", 80]]) {

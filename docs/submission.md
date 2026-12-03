@@ -1,4 +1,4 @@
-# Submission preparation for 3.0.0
+# Submission preparation for 3.1.0
 
 The package contains dreambase-mcp and dreambase-setup plus the hosted MCP configuration. Run npm run check:plugin, npm test, npm run build:plugin and npm run check:hosted -- --origin https://the-explicit-deployment.example. Inspect the actual ZIP and its package report. CI additionally checks portable schemas, Claude compatibility, Cursor validation and isolated installer wiring.
 
