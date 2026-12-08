@@ -22,7 +22,7 @@ Ask what the user wants monitored, project scope, severity, firing/resolution ch
 
 ### ChatGPT Work with native events
 
-MCP Events requires a capable Work host (Work on ChatGPT web, or Work with Cloud selected on desktop) and MCP protocol 2026-07-28. Discover the host/server event capability; do not infer it solely from the product name. Workspace controls, user scopes and manager role still apply.
+MCP Events requires a capable Work host (Work on ChatGPT web, or Work with Cloud selected on desktop) and MCP protocol 2026-07-28. Discover the host/server event capability; do not infer it solely from the product name. Workspace controls, user scopes and an owner, admin or editor role still apply.
 
 For an authorized subscription, enable the requested alert settings if needed, then ask the host to subscribe to observability.alert using the discovered event filters. The host supplies the callback URL and signing secret via events/subscribe. These are native protocol methods, not tools named subscribe or add_observability_alert_channel with kind mcp. Never invent callbacks or secrets.
 
