@@ -1,6 +1,6 @@
 # Dreambase
 
-Connect agents to Dreambase for connected data, scratch datasets, saved metrics, workspace context and Supabase observability. The package includes dreambase-mcp for everyday operations and dreambase-setup for guided onboarding.
+Connect agents to Dreambase Observability to monitor Supabase health, performance and cost, and to Dreambase data for connected sources, scratch datasets, saved metrics and workspace context. The package includes dreambase-mcp for everyday operations and dreambase-setup for guided onboarding.
 
 ## Install and connect
 
@@ -26,7 +26,7 @@ Complete the client's Dreambase OAuth flow. New users sign up on the platform, c
 
 ## What agents can do
 
-Discover source schemas; author exact SQL/API/MCP dataset definitions; save and query scratch snapshots; retain verified data; manage dataset refresh schedules; define and query metrics; store caller-authored context documents and data-domain rules; inspect collected health, activity and metrics; configure authorized alert destinations.
+Review graded Supabase recommendations with evidence and approved fix SQL; see organizations, projects and estimated cost; find the workloads and statements that drive database load; compare periods around a release; read the project timeline of migrations, restarts and deploys; configure authorized alert destinations and, where advertised, triggers on a signal or metric. For data questions: discover source schemas; author exact SQL/API/MCP dataset definitions; save and query scratch snapshots; retain verified data; manage dataset refresh schedules; define and query metrics; store caller-authored context documents and data-domain rules.
 
 The external surface uses primitives. Dataset authoring and context creation do not run Dreambase's internal generation agent. Minute collection is controlled by the system. Availability depends on scopes, workspace role, plan, analytics access and deployment.
 

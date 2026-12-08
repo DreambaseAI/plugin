@@ -5,14 +5,14 @@
     "url": "https://github.com/DreambaseAI"
   },
   "metadata": {
-    "version": "3.0.0",
-    "description": "Use Dreambase data primitives, metrics, context, and observability."
+    "version": "3.1.0",
+    "description": "Monitor Supabase health, performance and estimated cost with Dreambase Observability: recommendations, alerts, events and workloads your agent can act on, plus saved datasets and metrics."
   },
   "plugins": [
     {
       "name": "dreambase",
       "source": "./",
-      "version": "3.0.0"
+      "version": "3.1.0"
     }
   ]
 }
